@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookStore</title>
+  <meta name="description" content="Discover your next great read. Hand-picked titles across fiction, classics, and more." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- React mount point -->
+  <div id="root"></div>
+
+  <!-- =============================================
+       Firebase compat SDK (CDN)
+       Must load BEFORE firebase.js
+       ============================================= -->
+  <script src="https://www.gstatic.com/firebasejs/10.11.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.11.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.11.1/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.11.1/firebase-analytics-compat.js"></script>
+
+  <!-- React + ReactDOM (CDN — production build) -->
+  <script src="https://umd.react.dev/jsx-runtime.js"></script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+
+  <!-- App files — ORDER MATTERS -->
+  <script src="firebase.js"></script>   <!-- 1. init Firebase, sets window.FB_AUTH / FB_DB -->
+  <script src="auth.js"></script>       <!-- 2. login/signup helpers + observer -->
+  <script src="books.js"></script>      <!-- 3. static book data -->
+  <script src="store.js"></script>      <!-- 4. cart + order logic -->
+  <script src="app.js"></script>        <!-- 5. React app (renders everything) -->
+</body>
+</html>
